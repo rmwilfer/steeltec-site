@@ -1,0 +1,396 @@
+[
+ {
+  "name": "Siderurgia, mineração e indústria pesada",
+  "desc": "Estruturas em aço para grandes plantas siderúrgicas, de mineração e de processo.",
+  "items": [
+   {
+    "id": 1,
+    "title": "CSN – Usina de Volta Redonda",
+    "sub": "Siderurgia · Volta Redonda (RJ)"
+   },
+   {
+    "id": 2,
+    "title": "CSN Mineração – Arcos e Casa de Pedra",
+    "sub": "Mineração · Minas Gerais"
+   },
+   {
+    "id": 3,
+    "title": "CST – Vitória",
+    "sub": "Siderurgia · Espírito Santo"
+   },
+   {
+    "id": 47,
+    "title": "COSIPA – Precipitadores",
+    "sub": "Siderurgia"
+   },
+   {
+    "id": 46,
+    "title": "ALSTOM Taubaté – Oficinas da mecânica pesada e de manutenção",
+    "sub": "Taubaté (SP)"
+   },
+   {
+    "id": 48,
+    "title": "OPP Triunfo – Chaminé com 120 m de altura",
+    "sub": "Petroquímica · Triunfo (RS)"
+   },
+   {
+    "id": 49,
+    "title": "Ultrafertil – Descarregador de navios",
+    "sub": "Cubatão (SP)"
+   },
+   {
+    "id": 4,
+    "title": "VALE – Oficina Central de Manutenção",
+    "sub": "São Luís (MA)"
+   }
+  ],
+  "extras": [
+   "LATASA – Unidade de Refusão de Alumínio"
+  ]
+ },
+ {
+  "name": "Indústria, saúde e laboratórios",
+  "desc": null,
+  "items": [
+   {
+    "id": 55,
+    "title": "RECIPAR",
+    "sub": "Pindamonhangaba (SP)"
+   },
+   {
+    "id": 50,
+    "title": "FURP – Fundação para o Remédio Popular",
+    "sub": "Indústria farmacêutica"
+   },
+   {
+    "id": 51,
+    "title": "ARISCO",
+    "sub": "Goiânia (GO)"
+   },
+   {
+    "id": 72,
+    "title": "Laboratório Takeda",
+    "sub": "Indústria farmacêutica"
+   },
+   {
+    "id": 79,
+    "title": "Instituto Butantan",
+    "sub": "São Paulo (SP)"
+   }
+  ],
+  "extras": []
+ },
+ {
+  "name": "Agroindústria",
+  "desc": "Ad'oro S.A. – São Carlos (SP). Estrutura metálica de fechamento da expedição e alteamento da fábrica existente, com reforços.",
+  "items": [
+   {
+    "id": 82,
+    "title": "Ad'oro S.A. – Fábrica de ração (frangos)",
+    "sub": "São Carlos (SP)"
+   },
+   {
+    "id": 85,
+    "title": "COCAMAR – Cobertura"
+   },
+   {
+    "id": 86,
+    "title": "CARGIL – Cobertura de Graneleiros da CODESP"
+   }
+  ],
+  "extras": []
+ },
+ {
+  "name": "Pontes e obras de arte",
+  "desc": null,
+  "items": [
+   {
+    "id": 8,
+    "title": "Ponte sobre o Rio Moju – Reconstrução",
+    "sub": "Belém (PA)"
+   },
+   {
+    "id": 5,
+    "title": "VALE – Ponte sobre os rios Mearim e Mosquitos – Reforma",
+    "sub": "Ferrovia"
+   },
+   {
+    "id": 16,
+    "title": "SPTrans – Vias elevadas",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 87,
+    "title": "VALE – Pontes ferroviárias",
+    "sub": "Imagem ilustrativa",
+    "illustrative": true
+   }
+  ],
+  "extras": []
+ },
+ {
+  "name": "Terminais urbanos e BRT",
+  "desc": "Coberturas de grandes vãos, plataformas e passarelas para terminais de alto fluxo.",
+  "items": [
+   {
+    "id": 9,
+    "title": "SPTrans – Terminal Varginha",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 11,
+    "title": "SPTrans – Terminal Pinheiros",
+    "sub": "São Paulo (SP) · perspectiva",
+    "illustrative": true
+   },
+   {
+    "id": 12,
+    "title": "SPTrans – Terminal Pirituba – vista aérea",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 13,
+    "title": "SPTrans – Terminal de Ônibus Pirituba",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 14,
+    "title": "SPTrans – VLP – Terminal Parque Dom Pedro",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 15,
+    "title": "SPTrans – VLP – Terminal Sacomã",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 56,
+    "title": "EMTU – Terminal de Ônibus Cotia",
+    "sub": "Cotia (SP)"
+   },
+   {
+    "id": 19,
+    "title": "BRT Sorocaba – Terminal Vitória Régia",
+    "sub": "Sorocaba (SP)"
+   },
+   {
+    "id": 18,
+    "title": "BRT Sorocaba – Terminal Vitória Régia – cobertura com painéis solares",
+    "sub": "Sorocaba (SP)"
+   },
+   {
+    "id": 20,
+    "title": "BRT Sorocaba – Terminal Ipiranga",
+    "sub": "Sorocaba (SP)"
+   },
+   {
+    "id": 21,
+    "title": "BRT Sorocaba – Terminal São Bento",
+    "sub": "Sorocaba (SP)"
+   },
+   {
+    "id": 22,
+    "title": "Terminal de Ônibus Mangueirão",
+    "sub": "Belém (PA)"
+   },
+   {
+    "id": 24,
+    "title": "Terminal de Ônibus Isidória",
+    "sub": "Goiânia (GO)"
+   },
+   {
+    "id": 25,
+    "title": "Terminal de Ônibus",
+    "sub": "Ribeirão Preto (SP)"
+   },
+   {
+    "id": 27,
+    "title": "Terminal de Ônibus Baptistini",
+    "sub": "São Bernardo do Campo (SP)"
+   }
+  ],
+  "extras": []
+ },
+ {
+  "name": "Metrô e ferrovias",
+  "desc": null,
+  "items": [
+   {
+    "id": 34,
+    "title": "Metrô SP – Estação José Bonifácio"
+   },
+   {
+    "id": 35,
+    "title": "Metrô SP – Estação Vila Sônia"
+   },
+   {
+    "id": 36,
+    "title": "Metrô SP – Estação Campo Belo"
+   },
+   {
+    "id": 38,
+    "title": "Metrô SP – Monotrilho – Passarelas de pedestres e de manutenção"
+   },
+   {
+    "id": 39,
+    "title": "CPTM – Estação Jundiaí – Reformas"
+   },
+   {
+    "id": 40,
+    "title": "CPTM – Estação General Miguel Costa"
+   },
+   {
+    "id": 41,
+    "title": "CPTM – Estação Franco da Rocha"
+   },
+   {
+    "id": 42,
+    "title": "CPTM – Estação Guaianases – Reforma"
+   },
+   {
+    "id": 43,
+    "title": "CPTM – Estação Aracaré (Itaquaquecetuba) – Reforma"
+   },
+   {
+    "id": 44,
+    "title": "CPTM – Pátio São Paulo – Reforma"
+   }
+  ],
+  "extras": [
+   "Metrô SP – Estação Borba Gato"
+  ]
+ },
+ {
+  "name": "Edificações públicas",
+  "desc": "Cultura, educação, esporte, habitação, saúde e serviços públicos.",
+  "items": [
+   {
+    "id": 62,
+    "title": "UFSCar – Auditório",
+    "sub": "São Carlos (SP)"
+   },
+   {
+    "id": 69,
+    "title": "Teatro Carlos Gomes",
+    "sub": "Santo André (SP)"
+   },
+   {
+    "id": 33,
+    "title": "Centro de Convenções Hangar",
+    "sub": "Belém (PA)"
+   },
+   {
+    "id": 29,
+    "title": "Centro TEA – zona norte",
+    "sub": "São Paulo (SP) · Obra premiada no Prêmio Melhores e Maiores Obras 2025, do Instituto de Engenharia"
+   },
+   {
+    "id": 28,
+    "title": "Centro TEA – zona norte – vista aérea",
+    "sub": "São Paulo (SP) · Obra premiada"
+   },
+   {
+    "id": 30,
+    "title": "CEU BEC",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 31,
+    "title": "CEU Inácio Monteiro",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 32,
+    "title": "CEU Freguesia do Ó",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 67,
+    "title": "CEU Hawai",
+    "sub": "São Bernardo do Campo (SP)"
+   },
+   {
+    "id": 68,
+    "title": "CEU Silvina",
+    "sub": "São Bernardo do Campo (SP)"
+   },
+   {
+    "id": 65,
+    "title": "FDE – EE Miguel Arraes",
+    "sub": "Escola estadual"
+   },
+   {
+    "id": 66,
+    "title": "FDE – Coberturas de quadras – Diagnósticos e reforços"
+   },
+   {
+    "id": 63,
+    "title": "COHAB-SP – Mutirão Paulo Freire",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 70,
+    "title": "Cobertura do centro esportivo",
+    "sub": "Cabreúva (SP)"
+   },
+   {
+    "id": 71,
+    "title": "Santana de Parnaíba"
+   },
+   {
+    "id": 76,
+    "title": "Hospital de Emergência de São Bernardo do Campo – Brises"
+   },
+   {
+    "id": 53,
+    "title": "Bombeiros do Tucuruvi",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 54,
+    "title": "PMSP – Posto de Bombeiros de Campo Limpo",
+    "sub": "São Paulo (SP)"
+   },
+   {
+    "id": 57,
+    "title": "Igreja Universal do Reino de Deus – Av. João Dias",
+    "sub": "Projeto e diagnóstico"
+   },
+   {
+    "id": 73,
+    "title": "Guarulhos – CECAP – Cobertura do Terminal Rodoviário",
+    "sub": "Diagnóstico e reforços"
+   },
+   {
+    "id": 74,
+    "title": "Bertioga – Cobertura do Pátio de Eventos",
+    "sub": "Diagnóstico"
+   }
+  ],
+  "extras": []
+ },
+ {
+  "name": "Energia e telecomunicações",
+  "desc": null,
+  "items": [
+   {
+    "id": 60,
+    "title": "Gasoduto Brasil–Bolívia – Instalação de duto no morro de Timbé do Sul",
+    "sub": "125 metros de profundidade"
+   },
+   {
+    "id": 77,
+    "title": "Torres de linhas de transmissão"
+   },
+   {
+    "id": 78,
+    "title": "Subestações elétricas"
+   },
+   {
+    "id": 58,
+    "title": "VIA NORTE – Torres de telecomunicação"
+   }
+  ],
+  "extras": []
+ }
+]
