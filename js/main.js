@@ -1,81 +1,131 @@
+/* STEELTEC – comportamento comum a todas as páginas */
 (function () {
-  // menu mobile
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top = document.getElementById('top');
+
+  // cabeçalho: transparente sobre a foto, sólido ao rolar; some ao descer e volta ao subir
+  var lastY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    top.classList.toggle('solid', y > 40);
+    top.classList.toggle('hide', y > 600 && y > lastY && !document.body.classList.contains('menu-open'));
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // menu (celular)
   var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
-  btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
+    btn.querySelector('b').textContent = open ? 'Fechar' : 'Menu';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  // entrada ao rolar
+  var els = document.querySelectorAll('.reveal, .reveal-group, .timeline');
+  document.querySelectorAll('.reveal-group').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (li, i) { li.style.transitionDelay = (i * 0.05) + 's'; });
   });
-  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
-
-  // projetos
-  var data = [], current = 'all', list = [], idx = 0;
-  var tabs = document.getElementById('tabs'), cards = document.getElementById('cards'),
-      desc = document.getElementById('sector-desc'), extras = document.getElementById('extras');
-  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
-  var lastFocus = null;
-
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
-  function renderTabs() {
-    var names = [['all', 'Todos']].concat(data.map(function (s, i) { return [String(i), s.name]; }));
-    tabs.innerHTML = '';
-    names.forEach(function (n) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.k = n[0]; b.textContent = n[1];
-      b.setAttribute('aria-selected', n[0] === current);
-      b.addEventListener('click', function () { current = n[0]; renderTabs(); renderCards(); });
-      tabs.appendChild(b);
-    });
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        // itens irmãos entram em sequência
+        if (el.classList.contains('reveal') && el.parentElement) {
+          var sib = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+          var k = sib.indexOf(el);
+          if (k > 0 && sib.length > 2) el.style.transitionDelay = Math.min(k * 0.08, 0.4) + 's';
+        }
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
   }
 
-  function renderCards() {
-    list = [];
-    var ex = [];
-    data.forEach(function (s, i) {
-      if (current === 'all' || current === String(i)) {
-        s.items.forEach(function (it) { list.push(it); });
-        s.extras.forEach(function (e) { ex.push(e); });
-      }
-    });
-    if (current === 'all') list.sort(function (a, b) { return (/premiada/i.test(b.sub || '') ? 1 : 0) - (/premiada/i.test(a.sub || '') ? 1 : 0); });
-    desc.textContent = current === 'all' ? '' : (data[+current].desc || '');
-    extras.textContent = ex.length ? 'Também: ' + ex.join(' · ') + '.' : '';
-    cards.innerHTML = '';
-    list.forEach(function (it, i) {
-      var award = /premiada/i.test(it.sub || '');
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'card' + (award ? ' award' : '');
-      b.innerHTML = '<div class="ph"><img loading="lazy" src="img/t' + it.id + '.jpg" alt="' + esc(it.title) + '">' +
-        (award ? '<span class="badge">Obra premiada</span>' : '') +
-        (it.illustrative ? '<span class="badge ill">Ilustrativa</span>' : '') + '</div>' +
-        '<b>' + esc(it.title) + '</b>' + (it.sub ? '<span>' + esc(it.sub) + '</span>' : '');
-      b.addEventListener('click', function () { open(i); });
-      cards.appendChild(b);
-    });
+  // contadores
+  var counters = document.querySelectorAll('[data-count]');
+  function count(el) {
+    var end = +el.dataset.count, plain = el.hasAttribute('data-plain');
+    var start = plain ? end - 50 : 0, t0 = null, dur = 1600;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { count(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { co.observe(c); });
   }
 
-  function show() {
-    var it = list[idx];
-    lbImg.src = 'img/p' + it.id + '.jpg'; lbImg.alt = it.title;
-    lbCap.textContent = it.title + (it.sub ? ' · ' + it.sub : '');
+  // paralaxe leve nas fotos de fundo
+  var par = document.querySelectorAll('.phero-img, .cta-img');
+  if (par.length && !reduce) {
+    var ticking = false;
+    function para() {
+      par.forEach(function (el) {
+        var r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        el.style.transform = 'translate3d(0,' + (p * -60).toFixed(1) + 'px,0)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(para); } }, { passive: true });
+    para();
   }
-  function open(i) { idx = i; lastFocus = document.activeElement; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-x').focus(); }
-  function close() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
-  function step(d) { idx = (idx + d + list.length) % list.length; show(); }
-  lb.querySelector('.lb-x').addEventListener('click', close);
-  lb.querySelector('.prev').addEventListener('click', function () { step(-1); });
-  lb.querySelector('.next').addEventListener('click', function () { step(1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
-  });
 
-  fetch('data/projects.json').then(function (r) { return r.json(); }).then(function (d) {
-    data = d; renderTabs(); renderCards();
-  }).catch(function () {
-    cards.innerHTML = '<p>Não foi possível carregar os projetos. Abra o site por um servidor (veja o README).</p>';
-  });
+  // apresentação de fotos da página inicial
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var slides = hero.querySelectorAll('.slide'), dots = hero.querySelectorAll('.dots button');
+    var cap = hero.querySelector('.hero-cap'), cur = 0, timer = null, DUR = 6500;
+    function go(i) {
+      slides[cur].classList.remove('on'); dots[cur].removeAttribute('aria-current');
+      cur = (i + slides.length) % slides.length;
+      var s = slides[cur], img = s.querySelector('img');
+      if (img.loading === 'lazy') img.loading = 'eager';
+      s.classList.add('on'); dots[cur].setAttribute('aria-current', 'true');
+      cap.style.opacity = 0;
+      setTimeout(function () { cap.innerHTML = '<b>' + s.dataset.cap + '</b><span>' + s.dataset.sub + '</span>'; cap.style.opacity = 1; }, 300);
+      schedule();
+    }
+    function schedule() { clearTimeout(timer); if (!reduce && !hero.classList.contains('paused')) timer = setTimeout(function () { go(cur + 1); }, DUR); }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+    hero.addEventListener('mouseenter', function () { hero.classList.add('paused'); clearTimeout(timer); });
+    hero.addEventListener('mouseleave', function () { hero.classList.remove('paused'); schedule(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+    hero.style.setProperty('--dur', DUR + 'ms');
+    if (reduce) hero.classList.add('paused');
+    // pré-carrega a próxima foto
+    setTimeout(function () { slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; }); }, 2500);
+    schedule();
+  }
+
+  // formulário de contato: monta o e-mail no programa do usuário
+  var form = document.getElementById('form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements, err = document.getElementById('form-err');
+      if (!f.nome.value.trim() || !f.email.value.trim() || !f.msg.value.trim()) { err.textContent = 'Preencha nome, e-mail e mensagem.'; return; }
+      if (!f.email.checkValidity()) { err.textContent = 'Confira o endereço de e-mail.'; return; }
+      err.textContent = '';
+      var body = 'Nome: ' + f.nome.value + '\nEmpresa: ' + f.empresa.value + '\nE-mail: ' + f.email.value + '\nTipo de obra: ' + f.tipo.value + '\n\n' + f.msg.value;
+      location.href = 'mailto:hamazaki@terra.com.br?subject=' + encodeURIComponent('Contato pelo site – ' + f.nome.value) + '&body=' + encodeURIComponent(body);
+    });
+  }
 })();

@@ -1,22 +1,19 @@
 # STEELTEC – site institucional
 
-Site estático (HTML, CSS e JavaScript simples). Não precisa de instalação nem de build.
+Site estático em HTML, CSS e JavaScript, sem build. Publicado pelo GitHub Pages.
 
-## Ver no seu computador
-Dentro desta pasta:
+## Páginas
+- `index.html` – Início (apresentação de fotos, números, setores, projetos em destaque, clientes)
+- `empresa.html` – A STEELTEC (quem somos, direção técnica, vantagens do aço, diferenciais)
+- `atuacao.html` – Atuação (etapas, sistemas estruturais, capacidade técnica, entregáveis e normas)
+- `projetos.html` – Projetos (filtro por setor e visualizador de fotos)
+- `contato.html` – Contato (dados e formulário que abre o e-mail)
 
-    python3 -m http.server 8000
-
-Abra http://localhost:8000 no navegador. (Abrir o index.html com duplo clique não carrega a lista de obras.)
+## Ver no computador
+Dentro desta pasta: `python3 -m http.server 8000` e abra http://localhost:8000.
 
 ## Onde editar
-- Textos fixos: `index.html`
 - Obras (título, legenda, setor): `data/projects.json`
-- Cores e tipografia: variáveis no início de `css/style.css`
-- Fotos: `img/p<N>.jpg` (grande) e `img/t<N>.jpg` (miniatura)
-
-## Publicar no GitHub Pages
-1. Crie um repositório no GitHub (ex.: `steeltec-site`) e envie estes arquivos.
-2. Em Settings → Pages, escolha "Deploy from a branch", branch `main`, pasta `/ (root)`.
-3. O endereço sai como `https://SEU-USUARIO.github.io/steeltec-site/`.
-4. Quando houver domínio, configure-o em Settings → Pages → Custom domain.
+- Cores e fontes: variáveis no início de `css/style.css`
+- Fotos: `img/p<N>.jpg` (ampliada), `img/t<N>.jpg` (miniatura), `img/h<N>.jpg` (fundo de tela cheia)
+- Link para um setor: `projetos.html#setor-<N>` (N = posição do setor em `projects.json`, começando em 0)

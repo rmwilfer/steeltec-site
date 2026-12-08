@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos – STEELTEC</title>
+<meta name="description" content="69 obras e projetos em estruturas de aço: siderurgia, indústria, pontes, terminais, metrô, ferrovias, energia e edificações.">
+<meta property="og:title" content="Projetos – STEELTEC">
+<meta property="og:description" content="69 obras e projetos em estruturas de aço: siderurgia, indústria, pontes, terminais, metrô, ferrovias, energia e edificações.">
+<meta property="og:image" content="img/h35.jpg">
+<meta name="theme-color" content="#102A43">
+<link rel="icon" href="logos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="STEELTEC – início">
+      <img class="logo-w" src="logos/STEELTEC-logo-branco.svg" alt="STEELTEC" width="160" height="20">
+      <img class="logo-b" src="logos/STEELTEC-logo-azul.svg" alt="" width="160" height="20" aria-hidden="true">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><b>Menu</b></button>
+    <nav id="nav" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="empresa.html">A STEELTEC</a>
+        <a href="atuacao.html">Atuação</a>
+        <a href="projetos.html" aria-current="page">Projetos</a>
+        <a href="contato.html" class="cta">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="phero">
+  <div class="phero-img" style="--pos:50% 60%"><img src="img/h13.jpg" alt="" fetchpriority="high"></div>
+  <div class="wrap phero-text">
+    <p class="kicker light">Projetos</p>
+    <h1 class="split"><span>69 obras e projetos</span> <span>em todo o país</span></h1>
+    <p class="lead">Siderurgia, mineração, indústria, agroindústria, pontes, mobilidade urbana, energia e edificações públicas.</p>
+  </div>
+</section>
+
+<section class="sec projects">
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="tabs" role="tablist" aria-label="Filtrar por setor" id="tabs"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <p class="sector-desc" id="sector-desc"></p>
+    <div class="cards" id="cards"></div>
+    <p class="extras" id="extras"></p>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+  <button class="lb-x" aria-label="Fechar">×</button>
+  <button class="lb-nav prev" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+  <button class="lb-nav next" aria-label="Próxima">›</button>
+</div>
+
+<section class="cta-band">
+  <div class="cta-img"><img src="img/h17.jpg" alt="" loading="lazy"></div>
+  <div class="wrap cta-inner reveal">
+    <p class="kicker light">Próximo projeto</p>
+    <h2>Tem uma estrutura em aço para projetar?</h2>
+    <p>Fale com a equipe técnica da STEELTEC: do estudo preliminar ao apoio técnico à obra.</p>
+    <a class="btn light" href="contato.html">Fale conosco <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="logos/STEELTEC-logo-branco.svg" alt="STEELTEC" width="200" height="25">
+      <p>Consultoria e projetos de estruturas em aço. Desde 1975.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <h2>Navegação</h2>
+      <a href="index.html">Início</a><a href="empresa.html">A STEELTEC</a><a href="atuacao.html">Atuação</a><a href="projetos.html">Projetos</a><a href="contato.html">Contato</a>
+    </nav>
+    <div>
+      <h2>Contato</h2>
+      <a href="tel:+5511999929822">+55 11 99992-9822</a>
+      <a href="mailto:hamazaki@terra.com.br">hamazaki@terra.com.br</a>
+      <a href="mailto:hamazaki.alberto@gmail.com">hamazaki.alberto@gmail.com</a>
+    </div>
+    <div>
+      <h2>Endereço</h2>
+      <p>Rua Itamatai, 17 – cj. 111<br>Morumbi – São Paulo (SP)<br>05715-020</p>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>© STEELTEC Consultoria e Projetos Ltda.</span><span>Registro ativo no CREA · emissão de ART</span></div>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/projetos.js" defer></script>
+</body>
+</html>
