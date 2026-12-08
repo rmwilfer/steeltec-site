@@ -4,11 +4,11 @@
   var top = document.getElementById('top');
 
   // cabeçalho: transparente sobre a foto, sólido ao rolar; some ao descer e volta ao subir
-  var lastY = 0;
+  var lastY = 0, keepTop = !!document.querySelector('.filter-bar'); // na página de projetos o cabeçalho fica sempre visível
   function onScroll() {
     var y = window.scrollY;
     top.classList.toggle('solid', y > 40);
-    top.classList.toggle('hide', y > 600 && y > lastY && !document.body.classList.contains('menu-open'));
+    top.classList.toggle('hide', !keepTop && y > 600 && y > lastY && !document.body.classList.contains('menu-open'));
     lastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
